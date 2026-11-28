@@ -4,8 +4,9 @@ import type { Project } from "../content/schema";
 import { asset, useLocale } from "../lib/i18n";
 import { casePath } from "../lib/routes";
 import { BookingDemo } from "./BookingDemo";
-import { Browser, MiniSite } from "./Mockups";
+import { Browser, MiniSite, Phone } from "./Mockups";
 import { Reveal } from "./Reveal";
+import { ProjectVideo } from "./ProjectVideo";
 
 export function ProjectActions({ p, onCase = false }: { p: Project; onCase?: boolean }) {
   const { locale, t } = useLocale();
@@ -32,12 +33,28 @@ export function ProjectActions({ p, onCase = false }: { p: Project; onCase?: boo
   );
 }
 
-export function ProjectDevice({ p, interactive }: { p: Project; interactive: boolean }) {
-  if (p.device === "phone") return interactive ? <BookingDemo /> : null;
+/** Na home, o app aparece em vídeo real; no estudo de caso, a demo clicável. */
+export function ProjectDevice({ p, interactive, video = false }: { p: Project; interactive: boolean; video?: boolean }) {
+  const { locale } = useLocale();
+  if (p.device === "phone") {
+    if (video)
+      return (
+        <Phone className="video-phone">
+          <ProjectVideo kind="app" label={locale === "pt" ? "Gravação do app de agendamento: escolha do profissional, dos dados e confirmação do horário" : "Screen recording of the booking app: picking a barber, entering details and confirming the time"} />
+        </Phone>
+      );
+    return interactive ? <BookingDemo /> : null;
+  }
   const shot = p.gallery[0];
   return (
-    <Browser url="barbeariapauloesoneli · site" className="w-full">
-      {shot ? <img src={asset(shot.src)} alt={shot.alt.pt} width={shot.w} height={shot.h} loading="lazy" decoding="async" /> : <MiniSite />}
+    <Browser url="barbeariapauloesonely · site" className="w-full">
+      {p.id === "website" ? (
+        <ProjectVideo kind="site" label={locale === "pt" ? "Gravação do site da Barbearia Paulo e Sonely rodando, com as animações de rolagem" : "Screen recording of the Barbearia Paulo e Sonely website and its scroll animations"} />
+      ) : shot ? (
+        <img src={asset(shot.src)} alt={shot.alt.pt} width={shot.w} height={shot.h} loading="lazy" decoding="async" />
+      ) : (
+        <MiniSite />
+      )}
     </Browser>
   );
 }
@@ -58,7 +75,7 @@ export function Projects() {
         {projects.map((p, i) => (
           <Reveal as="article" key={p.id} className={`project ${i % 2 ? "reverse" : ""}`} labelledBy={`proj-${p.id}`}>
             <div className="project-media" data-reveal="device">
-              <ProjectDevice p={p} interactive />
+              <ProjectDevice p={p} interactive video />
             </div>
             <div className="project-copy">
               <div className="project-meta" data-reveal="fade">

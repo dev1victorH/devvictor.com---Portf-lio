@@ -691,3 +691,9 @@ html[data-motion="on"] .badge-flat { animation: badge-swing 5.5s ease-in-out inf
 .badge-sleeve img { margin-top: 0; box-shadow: none; border-radius: 14px; }
 .badge-sleeve::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 42%, transparent 52%); mix-blend-mode: screen; }
+
+/* Gravações reais dentro dos mockups (navegador e celular) */
+.browser-view:has(.project-video) { aspect-ratio: 16 / 9; }
+.video-phone { width: clamp(240px, 23vw, 290px); }
+.video-phone .phone-screen { background: #121316; }
+.project-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; background: #12100e; }

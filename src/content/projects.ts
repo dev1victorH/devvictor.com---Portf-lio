@@ -3,7 +3,7 @@ import type { Project } from "./schema";
 /**
  * Projetos. Regras:
  * - Nada de números, métricas ou depoimentos inventados: arrays/strings vazios escondem a seção.
- * - liveUrl do app: subdomínio novo pauloesonely.devvictor.com (substituiu o agendacompasso).
+ * - liveUrl do app: agenda.pauloesonely.com (domínio próprio da barbearia; antes agendacompasso.devvictor.com).
  */
 export const projects: Project[] = [
   {
@@ -34,7 +34,7 @@ export const projects: Project[] = [
       },
     ],
     stack: ["TypeScript", "React", "TanStack Start", "Supabase", "Zod", "Vitest", "Cloudflare Workers"],
-    liveUrl: "https://pauloesonely.devvictor.com",
+    liveUrl: "https://agenda.pauloesonely.com",
     repoUrl: "",
     device: "phone",
     problem: {
