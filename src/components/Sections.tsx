@@ -7,6 +7,7 @@ import { CopyButton } from "./CopyButton";
 import { Reveal } from "./Reveal";
 import { SkillKeyboard } from "./SkillKeyboard";
 import victorAbout from "../assets/victor-about.webp";
+import victorAboutSmall from "../assets/victor-about-440.webp";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -24,7 +25,7 @@ export function About() {
         <figure className="portrait-wrap" data-reveal="device">
           <span className="portrait-back" aria-hidden="true" />
           <div className="portrait">
-            {PHOTO ? <img src={PHOTO.src} alt={t.about.photoAlt} width={PHOTO.w} height={PHOTO.h} loading="lazy" decoding="async" /> : <span className="mono-mark" aria-hidden="true">VA</span>}
+            {PHOTO ? <img src={PHOTO.src} srcSet={`${victorAboutSmall} 440w, ${PHOTO.src} 800w`} sizes="(max-width: 900px) 80vw, 400px" alt={t.about.photoAlt} width={PHOTO.w} height={PHOTO.h} loading="lazy" decoding="async" /> : <span className="mono-mark" aria-hidden="true">VA</span>}
             <span className="pf-corner tl" aria-hidden="true" />
             <span className="pf-corner tr" aria-hidden="true" />
             <span className="pf-corner bl" aria-hidden="true" />
