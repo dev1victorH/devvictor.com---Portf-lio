@@ -4,7 +4,7 @@ export const en: UI = {
   meta: {
     title: "Victor Almeida · Software Engineering Student",
     description:
-      "Portfolio of Victor Almeida, a Software Engineering student open to internships. Real products in production built with TypeScript, React and Supabase.",
+      "Portfolio of Victor Almeida, a Software Engineering student open to internships. Real client projects built with TypeScript, React and Supabase.",
     ogAlt: "Victor Almeida, Software Engineering student, open to internships",
   },
   skip: "Skip to content",
@@ -48,7 +48,7 @@ export const en: UI = {
     scrollHint: "Scroll to continue",
   },
   projects: {
-    eyebrow: "In production",
+    eyebrow: "Real projects",
     title: "Software already in use",
     intro:
       "Two products for the same barbershop. One runs the schedule and protects staff and customer data; the other presents the brand and takes mobile visitors straight to booking.",
@@ -183,7 +183,7 @@ export const en: UI = {
     eyebrow: "Journey",
     title: "Where I come from",
     items: [
-      { when: "Oct 2026 – present", title: "Developer of the Barbearia Paulo e Sonely systems", place: "Client project", kind: "work", detail: "Booking app in production and the shop's website." },
+      { when: "Oct 2026 – present", title: "Developer of the Barbearia Paulo e Sonely systems", place: "Client project", kind: "work", detail: "Live website and a booking app in client beta." },
       { when: "Jul – Aug 2026", title: "Support Assistant", place: "SIG2000 · Três Rios, Brazil", kind: "work", detail: "Customer technical support, logging and routing requests to the technical team." },
       { when: "Jul 2026", title: "Certification", place: "Agile Scrum Methodology", kind: "cert", detail: "" },
       { when: "Sep 2024 – Jun 2025", title: "Technical Assistant", place: "3Rios Instaladora Ltda. · Três Rios, Brazil", kind: "work", detail: "Reports and control spreadsheets for the technical and administrative teams." },

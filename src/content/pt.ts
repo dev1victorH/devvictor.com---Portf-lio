@@ -4,7 +4,7 @@ export const pt: UI = {
   meta: {
     title: "Victor Almeida · Desenvolvedor em formação",
     description:
-      "Portfolio de Victor Almeida, estudante de Engenharia de Software disponível para estágio. Projetos reais em produção com TypeScript, React e Supabase.",
+      "Portfolio de Victor Almeida, estudante de Engenharia de Software disponível para estágio. Projetos reais para cliente com TypeScript, React e Supabase.",
     ogAlt: "Victor Almeida, estudante de Engenharia de Software, disponível para estágio",
   },
   skip: "Pular para o conteúdo",
@@ -48,7 +48,7 @@ export const pt: UI = {
     scrollHint: "Role para continuar",
   },
   projects: {
-    eyebrow: "Em produção",
+    eyebrow: "Projetos reais",
     title: "Software que já está em uso",
     intro:
       "Dois produtos para a mesma barbearia. Um organiza a agenda e protege os dados de equipe e clientes; o outro apresenta a marca e leva quem chega pelo celular direto ao agendamento.",
@@ -183,7 +183,7 @@ export const pt: UI = {
     eyebrow: "Trajetória",
     title: "De onde eu venho",
     items: [
-      { when: "Out 2026 – atual", title: "Desenvolvedor dos sistemas da Barbearia Paulo e Sonely", place: "Projeto para cliente", kind: "work", detail: "App de agendamento em produção e site institucional." },
+      { when: "Out 2026 – atual", title: "Desenvolvedor dos sistemas da Barbearia Paulo e Sonely", place: "Projeto para cliente", kind: "work", detail: "Site institucional no ar e app de agendamento em fase de testes com o cliente." },
       { when: "Jul – ago 2026", title: "Auxiliar de Suporte", place: "SIG2000 · Três Rios, RJ", kind: "work", detail: "Suporte técnico a clientes, registro e encaminhamento de demandas à equipe técnica." },
       { when: "Jul 2026", title: "Certificação", place: "Metodologia Ágil Scrum", kind: "cert", detail: "" },
       { when: "Set 2024 – jun 2025", title: "Auxiliar Técnico", place: "3Rios Instaladora Ltda. · Três Rios, RJ", kind: "work", detail: "Relatórios e planilhas de controle para as áreas técnica e administrativa." },

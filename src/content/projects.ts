@@ -11,8 +11,8 @@ export const projects: Project[] = [
     slug: { pt: "agendamento-barbearia", en: "barbershop-booking" },
     title: { pt: "Sistema de agendamento e gestão", en: "Booking & management system" },
     client: "Barbearia Paulo e Sonely",
-    status: { pt: "Em produção · cliente real", en: "In production · real client" },
-    statusKind: "live",
+    status: { pt: "Lançamento em breve · cliente real", en: "Launching soon · real client" },
+    statusKind: "final",
     period: { pt: "Out 2026 – atual", en: "Oct 2026 – present" },
     summary: {
       pt: "Clientes reservam sozinhos, a qualquer hora, e a equipe gerencia a agenda num painel com os dados protegidos.",
@@ -132,8 +132,8 @@ export const projects: Project[] = [
     slug: { pt: "site-barbearia", en: "barbershop-website" },
     title: { pt: "Vitrine digital e captação", en: "Digital storefront" },
     client: "Barbearia Paulo e Sonely",
-    status: { pt: "Em fase final", en: "Final stage" },
-    statusKind: "final",
+    status: { pt: "No ar · cliente real", en: "Live · real client" },
+    statusKind: "live",
     period: { pt: "Out 2026 – atual", en: "Oct 2026 – present" },
     summary: {
       pt: "A vitrine da barbearia: personalidade na tela, rápida no 4G e a um toque do WhatsApp.",
@@ -155,7 +155,7 @@ export const projects: Project[] = [
       },
     ],
     stack: ["TypeScript", "React", "TanStack Start", "Tailwind CSS", "GSAP", "Vitest"],
-    liveUrl: "",
+    liveUrl: "https://pauloesonely.com",
     repoUrl: "https://github.com/dev1victorH/site-barbearia",
     device: "browser",
     problem: {
