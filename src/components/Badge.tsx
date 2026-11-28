@@ -3,15 +3,7 @@ import { drawBadge, type BadgeText } from "../lib/badgeCard";
 import victorPhoto from "../assets/victor.webp";
 import { useLocale } from "../lib/i18n";
 import { useMotion } from "../lib/motion";
-
-function hasWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
+import { hasFastWebGL } from "../lib/webgl";
 
 const idle = (fn: () => void) => {
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
@@ -35,7 +27,7 @@ export function Badge() {
   useEffect(() => {
     if (!ready) return;
     const desktop = window.matchMedia("(min-width: 768px)").matches;
-    setMode(desktop && !reduced && hasWebGL() ? "3d" : "flat");
+    setMode(desktop && !reduced && hasFastWebGL() ? "3d" : "flat");
   }, [ready, reduced]);
 
   useEffect(() => {
@@ -97,11 +89,10 @@ export function Badge() {
   return (
     <div className="badge-flat" aria-hidden={flatSrc ? undefined : true}>
       <span className="badge-strap" aria-hidden="true" />
-      {flatSrc && (
-        <span className="badge-sleeve">
-          <img src={flatSrc} alt={t.badge.label.split(".")[0] ?? ""} width={640} height={1000} />
-        </span>
-      )}
+      {/* o espaço do crachá fica reservado desde o início: a imagem chega depois sem empurrar o texto */}
+      <span className={`badge-sleeve${flatSrc ? "" : " empty"}`}>
+        {flatSrc ? <img src={flatSrc} alt={t.badge.label.split(".")[0] ?? ""} width={640} height={1000} /> : <span className="badge-ph" />}
+      </span>
     </div>
   );
 }

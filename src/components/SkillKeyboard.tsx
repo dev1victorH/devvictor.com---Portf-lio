@@ -1,18 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "../lib/i18n";
 import { useMotion } from "../lib/motion";
+import { hasFastWebGL } from "../lib/webgl";
 import { techKeys } from "../lib/techKeys";
 
 type Handle = { select: (i: number) => void; destroy: () => void };
-
-function hasWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Teclado 3D da seção Habilidades (qualquer tela com WebGL e animações ligadas; no celular é tocável).
@@ -43,7 +35,7 @@ export function SkillKeyboard({
 
   useEffect(() => {
     if (!ready) return;
-    setEnabled(!reduced && hasWebGL());
+    setEnabled(!reduced && hasFastWebGL());
     setTouch(window.matchMedia("(pointer: coarse)").matches);
   }, [ready, reduced]);
 

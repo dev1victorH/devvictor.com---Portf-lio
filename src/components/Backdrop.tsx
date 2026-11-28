@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useMotion } from "../lib/motion";
+import { hasFastWebGL } from "../lib/webgl";
 
 /**
  * Fundo vivo: névoa azul-noite + aurora (feixes âmbar e azul) + luz âmbar + estrelas e estrela cadente,
@@ -92,7 +93,7 @@ export function Backdrop() {
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!ready || reduced || !canvas) return;
+    if (!ready || reduced || !canvas || !hasFastWebGL()) return;
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, powerPreference: "low-power" });
     if (!gl) return;
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
