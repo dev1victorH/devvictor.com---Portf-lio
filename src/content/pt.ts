@@ -186,7 +186,7 @@ export const pt: UI = {
       { when: "Out 2026 – atual", title: "Desenvolvedor dos sistemas da Barbearia Paulo e Sonely", place: "Projeto para cliente", kind: "work", detail: "Site institucional no ar e app de agendamento em fase de testes com o cliente." },
       { when: "Jul – ago 2026", title: "Auxiliar de Suporte", place: "SIG2000 · Três Rios, RJ", kind: "work", detail: "Suporte técnico a clientes, registro e encaminhamento de demandas à equipe técnica." },
       { when: "Jul 2026", title: "Certificação", place: "Metodologia Ágil Scrum", kind: "cert", detail: "" },
-      { when: "Set 2024 – jun 2025", title: "Auxiliar Técnico", place: "3Rios Instaladora Ltda. · Três Rios, RJ", kind: "work", detail: "Relatórios e planilhas de controle para as áreas técnica e administrativa." },
+      { when: "Set 2024 – jun 2025", title: "Auxiliar Técnico", place: "Confiança 3 Rios Ltda. · Três Rios, RJ", kind: "work", detail: "Relatórios e planilhas de controle para as áreas técnica e administrativa." },
       { when: "Fev 2024 – dez 2028 (previsão)", title: "Bacharelado em Engenharia de Software", place: "Universidade de Vassouras", kind: "edu", detail: "Cursando o 6º período." },
       { when: "2021 – 2023", title: "Ensino Médio", place: "Elite Rede de Ensino · Três Rios, RJ", kind: "edu", detail: "" },
     ],

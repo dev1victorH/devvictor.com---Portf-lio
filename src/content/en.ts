@@ -186,7 +186,7 @@ export const en: UI = {
       { when: "Oct 2026 – present", title: "Developer of the Barbearia Paulo e Sonely systems", place: "Client project", kind: "work", detail: "Live website and a booking app in client beta." },
       { when: "Jul – Aug 2026", title: "Support Assistant", place: "SIG2000 · Três Rios, Brazil", kind: "work", detail: "Customer technical support, logging and routing requests to the technical team." },
       { when: "Jul 2026", title: "Certification", place: "Agile Scrum Methodology", kind: "cert", detail: "" },
-      { when: "Sep 2024 – Jun 2025", title: "Technical Assistant", place: "3Rios Instaladora Ltda. · Três Rios, Brazil", kind: "work", detail: "Reports and control spreadsheets for the technical and administrative teams." },
+      { when: "Sep 2024 – Jun 2025", title: "Technical Assistant", place: "Confiança 3 Rios Ltda. · Três Rios, Brazil", kind: "work", detail: "Reports and control spreadsheets for the technical and administrative teams." },
       { when: "Feb 2024 – Dec 2028 (expected)", title: "B.Sc. in Software Engineering", place: "Universidade de Vassouras", kind: "edu", detail: "Currently in the 6th semester." },
       { when: "2021 – 2023", title: "High school", place: "Elite Rede de Ensino · Três Rios, Brazil", kind: "edu", detail: "" },
     ],
