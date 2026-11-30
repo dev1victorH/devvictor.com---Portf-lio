@@ -215,6 +215,11 @@ export function mountKeyboard(container: HTMLElement, opts: KeyboardOptions) {
   const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; }, { threshold: 0.05 });
   io.observe(container);
 
+  // Aquecimento: compila os shaders e envia as texturas agora (montagem acontece em tempo ocioso),
+  // e não no primeiro quadro visível, que travava a rolagem ao chegar em Habilidades (~140 ms medidos).
+  renderer.compile(scene, camera);
+  renderer.render(scene, camera);
+
   let raf = 0;
   let last = performance.now();
   const rot = { x: 0, y: 0, z: 0 };
