@@ -43,7 +43,7 @@ export function Hero() {
       });
       tl.to(".hero-light", { xPercent: 110, duration: 1 }, 0)
         .to(".hero-name", { "--sheen": "0%", duration: 0.6 }, 0)
-        .to(".hero-copy", { y: -60, opacity: 0, filter: "blur(6px)", duration: 0.8 }, 0.1)
+        .to(".hero-copy", { y: -60, opacity: 0, duration: 0.8 }, 0.1) // sem blur: filtro animado em texto grande pesa na rolagem
         .to(".hero-hint", { opacity: 0, duration: 0.2 }, 0)
         .to(".letterbox", { opacity: 0, duration: 0.25 }, 0); // as faixas de cinema somem ao rolar, sem deixar uma barra preta na emenda
       return () => tl.scrollTrigger?.kill();

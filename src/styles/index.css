@@ -640,7 +640,7 @@ html[data-motion="on"] .badge-flat { animation: badge-swing 5.5s ease-in-out inf
 .keyboard-3d.live { opacity: 1; }
 .keyboard-3d.hover { cursor: pointer; }
 .keyboard-3d canvas { display: block; }
-.key-panel { border: 1px solid var(--color-line); border-radius: 16px; padding: 24px; background: rgb(11 17 34 / 0.55); display: grid; gap: 10px; align-content: start; min-height: 230px; backdrop-filter: blur(6px); }
+.key-panel { border: 1px solid var(--color-line); border-radius: 16px; padding: 24px; background: rgb(11 17 34 / 0.55); display: grid; gap: 10px; align-content: start; min-height: 230px; }
 .key-hint { font: 400 11px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-amber); }
 .key-group { font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-dim); margin-top: 10px; }
 .key-name { font: 800 clamp(28px, 3vw, 40px)/1.05 var(--font-display); letter-spacing: -0.03em; color: var(--color-fg); }
@@ -678,9 +678,12 @@ html[data-motion="on"] .badge-flat { animation: badge-swing 5.5s ease-in-out inf
   box-shadow: var(--glass-shine), 0 24px 60px -30px rgb(0 0 0 / 0.7);
   backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
 }
+/* Desempenho: desfoque por trás de cartões que passam na rolagem, sobre o fundo animado, obriga a GPU a
+   refazer o blur a cada quadro (medido: ~85 -> ~103 fps numa janela de 1024 px). Os cartões ficam
+   translúcidos, sem desfoque; o vidro de verdade fica só no menu e na paleta Ctrl+K. */
+.key-panel, .skill-group { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--glass-bg), rgb(11 17 34 / 0.62); }
 .cmdk-dialog { background: var(--glass-bg), rgb(12 19 38 / 0.72); box-shadow: var(--glass-shine), 0 40px 100px -20px rgb(0 0 0 / 0.8); }
 /* celular: os cartões das habilidades ficam translúcidos, mas sem desfoque (economiza GPU na rolagem) */
-@media (pointer: coarse) { .skill-group { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--glass-bg), rgb(11 17 34 / 0.6); } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hud.is-scrolled, .key-panel, .skill-group, .cmdk-dialog { background: var(--color-surface); }
 }

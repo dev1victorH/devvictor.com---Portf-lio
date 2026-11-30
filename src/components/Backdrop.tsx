@@ -115,7 +115,9 @@ export function Backdrop() {
     const uR = u("r"), uT = u("t"), uM = u("m"), uL = u("L"), uW = u("warm"), uC = u("cool"), uS = u("sc"), uA = u("aur");
 
     const fine = window.matchMedia("(pointer: fine)").matches;
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * (fine ? 0.6 : 0.5);
+    // Névoa é suave: não precisa de muitos pixels. Em telas grandes, limita a ~0,55 MP (o shader roda por pixel).
+    const base = Math.min(window.devicePixelRatio || 1, 1.5) * (fine ? 0.6 : 0.5);
+    const scale = Math.min(base, Math.sqrt(550_000 / Math.max(1, window.innerWidth * window.innerHeight)));
     const resize = () => {
       canvas.width = Math.max(1, Math.round(window.innerWidth * scale));
       canvas.height = Math.max(1, Math.round(window.innerHeight * scale));
