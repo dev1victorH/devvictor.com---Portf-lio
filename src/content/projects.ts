@@ -142,8 +142,8 @@ export const projects: Project[] = [
     role: { pt: "Design, código e animações", en: "Design, code and animation" },
     highlights: [
       {
-        pt: "Narrativa no scroll, catálogo por barbeiro, galeria e agendamento pelo WhatsApp",
-        en: "Scroll storytelling, per-barber catalog, gallery and WhatsApp booking",
+        pt: "Narrativa no scroll, catálogo por barbeiro, galeria e contato pelo WhatsApp",
+        en: "Scroll storytelling, per-barber catalog, gallery and a WhatsApp contact button",
       },
       {
         pt: "Renderização no servidor (SSR) e imagens WebP responsivas para carregar rápido no celular",
@@ -185,10 +185,10 @@ export const projects: Project[] = [
         },
       },
       {
-        title: { pt: "Conversão direto no WhatsApp", en: "Conversion straight to WhatsApp" },
+        title: { pt: "Contato direto no WhatsApp", en: "Contact straight on WhatsApp" },
         why: {
-          pt: "O agendamento abre o WhatsApp com a mensagem pronta, o canal que os clientes já usam.",
-          en: "Booking opens WhatsApp with a ready message, the channel customers already use.",
+          pt: "O botão de contato abre o WhatsApp, o canal que os clientes já usam.",
+          en: "The contact button opens WhatsApp, the channel customers already use.",
         },
       },
     ],
@@ -203,7 +203,7 @@ export const projects: Project[] = [
         { id: "images", label: "Imagens WebP", sub: { pt: "responsivas", en: "responsive" }, detail: { pt: "Vários tamanhos por foto; o navegador escolhe o menor que serve.", en: "Several sizes per photo; the browser picks the smallest that fits." }, x: 300, y: 60 },
         { id: "motion", label: "GSAP", sub: { pt: "narrativa · movimento reduzido", en: "storytelling · reduced motion" }, detail: { pt: "Cenas no scroll que desligam com “reduzir movimento”.", en: "Scroll scenes that switch off with “reduce motion”." }, x: 300, y: 340 },
         { id: "catalog", label: "Catálogo", sub: { pt: "por barbeiro", en: "per barber" }, detail: { pt: "Serviços e preços organizados por profissional.", en: "Services and prices organized by barber." }, x: 520, y: 200 },
-        { id: "whatsapp", label: "WhatsApp", sub: { pt: "mensagem pronta", en: "ready message" }, detail: { pt: "O botão abre a conversa com o serviço já escrito.", en: "The button opens the chat with the service already written." }, x: 720, y: 200 },
+        { id: "whatsapp", label: "WhatsApp", sub: { pt: "contato", en: "contact" }, detail: { pt: "O botão abre a conversa direto com a barbearia.", en: "The button opens a chat straight with the shop." }, x: 720, y: 200 },
       ],
       edges: [
         ["visitor", "ssr"],
@@ -213,7 +213,7 @@ export const projects: Project[] = [
         ["catalog", "whatsapp"],
       ],
       flows: [
-        { id: "visit", label: { pt: "Da visita ao agendamento", en: "From visit to booking" }, nodes: ["visitor", "ssr", "catalog", "whatsapp"] },
+        { id: "visit", label: { pt: "Da visita ao contato", en: "From visit to contact" }, nodes: ["visitor", "ssr", "catalog", "whatsapp"] },
         { id: "perf", label: { pt: "Desempenho e acessibilidade", en: "Performance & accessibility" }, nodes: ["visitor", "ssr", "images", "motion"] },
       ],
     },
