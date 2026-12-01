@@ -49,9 +49,9 @@ export const pt: UI = {
   },
   projects: {
     eyebrow: "Projetos reais",
-    title: "Software que já está em uso",
+    title: "Software que resolve problemas de verdade",
     intro:
-      "Dois produtos para a mesma barbearia. Um organiza a agenda e protege os dados de equipe e clientes; o outro apresenta a marca e leva quem chega pelo celular direto ao agendamento.",
+      "Três projetos feitos para gente de verdade: o sistema de agendamento e o site da barbearia dos meus pais, e um bot que imprime sozinho os pedidos de uma pequena loja.",
     caseStudy: "Ver estudo de caso",
     live: "Ver ao vivo",
     code: "Código no GitHub",
@@ -120,6 +120,7 @@ export const pt: UI = {
       { k: "Curso", v: "Eng. de Software, 6º período" },
       { k: "Inglês", v: "Intermediário avançado" },
       { k: "Busco", v: "Estágio em desenvolvimento" },
+      { k: "Formato", v: "Remoto, ou híbrido e presencial na região" },
     ],
   },
   skills: {
@@ -131,11 +132,11 @@ export const pt: UI = {
         name: "Linguagens",
         items: [
           { name: "TypeScript", usage: "Linguagem principal dos dois projetos da barbearia, sempre em modo estrito." },
-          { name: "JavaScript", usage: "" },
-          { name: "Python", usage: "" },
+          { name: "JavaScript", usage: "Base do TypeScript e dos scripts de navegador deste site, como a abertura de cena." },
+          { name: "Python", usage: "Bot que recebe pedidos pelo Telegram e imprime na impressora térmica de uma cliente." },
           { name: "SQL", usage: "Migrações, funções e políticas de RLS que sustentam as regras de negócio no PostgreSQL." },
-          { name: "HTML5", usage: "" },
-          { name: "CSS3", usage: "" },
+          { name: "HTML5", usage: "Marcação semântica e acessível: pular para o conteúdo, rótulos e navegação completa por teclado." },
+          { name: "CSS3", usage: "Layouts responsivos e animações só com transform e opacity, para rodar liso no celular." },
         ],
       },
       {
@@ -145,7 +146,6 @@ export const pt: UI = {
           { name: "TanStack Start", usage: "SSR nos dois projetos: a página chega pronta, rápida no 4G e visível para o Google." },
           { name: "Tailwind CSS", usage: "Base do sistema visual do site, com tokens de cor e tipografia." },
           { name: "GSAP", usage: "Cenas guiadas pelo scroll, lá no site e aqui neste portfolio." },
-          { name: "Framer Motion", usage: "" },
         ],
       },
       {
@@ -153,7 +153,6 @@ export const pt: UI = {
         items: [
           { name: "Supabase", usage: "Banco com RLS, login com MFA e a Edge Function que recebe cada reserva." },
           { name: "Zod", usage: "Nenhum pedido chega ao banco sem passar pela validação de esquema." },
-          { name: "MySQL", usage: "" },
         ],
       },
       {
@@ -162,19 +161,17 @@ export const pt: UI = {
           { name: "GitHub Actions", usage: "Rotina diária que exporta e criptografa o banco, sem ninguém precisar lembrar." },
           { name: "Cloudflare Workers", usage: "Executa o sistema na borda da rede, perto de quem acessa." },
           { name: "Cloudflare Turnstile", usage: "Barra robôs ao reservar e remarcar, sem quebra-cabeça para o cliente." },
-          { name: "n8n", usage: "" },
+          { name: "Telegram Bot API", usage: "Porta de entrada do bot de pedidos: a cliente manda a mensagem e recebe a confirmação na hora." },
         ],
       },
       {
         name: "Qualidade e ferramentas",
         items: [
           { name: "Vitest", usage: "Cobre regras de banco e de segurança, e roda no CI deste portfolio a cada push." },
-          { name: "Git e GitHub", usage: "" },
-          { name: "ESLint", usage: "" },
-          { name: "Lovable", usage: "" },
+          { name: "Git e GitHub", usage: "Todo projeto versionado; aqui, cada push passa pelo CI antes de ir ao ar." },
+          { name: "ESLint", usage: "Roda no CI deste portfolio junto com a checagem de tipos e os testes." },
           { name: "Claude Code", usage: "Par de programação com IA neste portfolio. Arquitetura, revisão e testes ficam comigo, e a coautoria aparece nos commits." },
-          { name: "VS Code", usage: "" },
-          { name: "Scrum", usage: "" },
+          { name: "Scrum", usage: "Certificado em jul. 2026 pela Universidade de Vassouras." },
         ],
       },
     ],

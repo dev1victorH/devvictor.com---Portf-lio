@@ -1,6 +1,6 @@
 import {
   siClaude, siCloudflare, siCloudflareworkers, siCss3, siEslint, siFramer, siGit, siGithubactions, siGreensock, siHtml5,
-  siJavascript, siMysql, siN8n, siPostgresql, siPython, siReact, siSupabase, siTailwindcss, siTypescript, siVitest, siZod,
+  siJavascript, siMysql, siN8n, siPostgresql, siPython, siReact, siSupabase, siTailwindcss, siTelegram, siTypescript, siVitest, siZod,
 } from "simple-icons";
 
 /** Logos (Simple Icons, CC0) por tecnologia; as marcas pertencem aos respectivos donos. */
@@ -23,6 +23,7 @@ export const ICONS: Record<string, Icon> = {
   "cloudflare workers": siCloudflareworkers,
   "cloudflare turnstile": siCloudflare,
   n8n: siN8n,
+  "telegram bot api": siTelegram,
   vitest: siVitest,
   "git e github": siGit,
   "git & github": siGit,

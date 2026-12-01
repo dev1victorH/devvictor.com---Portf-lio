@@ -4,6 +4,7 @@ import type { Project } from "../content/schema";
 import { asset, useLocale } from "../lib/i18n";
 import { casePath } from "../lib/routes";
 import { BookingDemo } from "./BookingDemo";
+import { BotChat } from "./BotChat";
 import { Browser, MiniSite, Phone } from "./Mockups";
 import { Reveal } from "./Reveal";
 import { ProjectVideo } from "./ProjectVideo";
@@ -45,6 +46,7 @@ export function ProjectDevice({ p, interactive, video = false }: { p: Project; i
       );
     return interactive ? <BookingDemo /> : null;
   }
+  if (p.device === "chat") return <BotChat />;
   const shot = p.gallery[0];
   return (
     <Browser url="barbeariapauloesonely · site" className="w-full">

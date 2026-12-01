@@ -42,7 +42,7 @@ describe("conteúdo", () => {
     const all = JSON.stringify({ pt, en, projects });
     expect(all).not.toMatch(/Paulo e Soneli/i);
     expect(all).not.toMatch(/Compasso/i);
-    for (const p of projects) expect(p.client).toBe("Barbearia Paulo e Sonely");
+    for (const p of projects.filter((p) => p.id !== "orderbot")) expect(p.client).toBe("Barbearia Paulo e Sonely");
   });
 
   it("não exibe telefone", () => {

@@ -49,9 +49,9 @@ export const en: UI = {
   },
   projects: {
     eyebrow: "Real projects",
-    title: "Software already in use",
+    title: "Software that solves real problems",
     intro:
-      "Two products for the same barbershop. One runs the schedule and protects staff and customer data; the other presents the brand and takes mobile visitors straight to booking.",
+      "Three projects built for real people: the booking system and the website for my parents' barbershop, and a bot that prints a small shop's orders on its own.",
     caseStudy: "Read the case study",
     live: "View live",
     code: "Code on GitHub",
@@ -120,6 +120,7 @@ export const en: UI = {
       { k: "Degree", v: "Software Eng., 6th semester" },
       { k: "English", v: "Upper intermediate" },
       { k: "Looking for", v: "Software dev internship" },
+      { k: "Work mode", v: "Remote, or hybrid and on-site nearby" },
     ],
   },
   skills: {
@@ -131,11 +132,11 @@ export const en: UI = {
         name: "Languages",
         items: [
           { name: "TypeScript", usage: "Main language of both barbershop projects, always in strict mode." },
-          { name: "JavaScript", usage: "" },
-          { name: "Python", usage: "" },
+          { name: "JavaScript", usage: "The base of TypeScript and of this site's browser scripts, like the opening scene." },
+          { name: "Python", usage: "A bot that takes orders on Telegram and prints them on a client's thermal printer." },
           { name: "SQL", usage: "Migrations, functions and RLS policies that enforce business rules in PostgreSQL." },
-          { name: "HTML5", usage: "" },
-          { name: "CSS3", usage: "" },
+          { name: "HTML5", usage: "Semantic, accessible markup: skip link, labels and full keyboard navigation." },
+          { name: "CSS3", usage: "Responsive layouts and animations using only transform and opacity, so they run smoothly on phones." },
         ],
       },
       {
@@ -145,7 +146,6 @@ export const en: UI = {
           { name: "TanStack Start", usage: "SSR in both projects: pages arrive ready, fast on 4G and visible to Google." },
           { name: "Tailwind CSS", usage: "Foundation of the website's visual system, with color and type tokens." },
           { name: "GSAP", usage: "Scroll-driven scenes, there on the website and here in this portfolio." },
-          { name: "Framer Motion", usage: "" },
         ],
       },
       {
@@ -153,7 +153,6 @@ export const en: UI = {
         items: [
           { name: "Supabase", usage: "Database with RLS, MFA login and the Edge Function that receives every booking." },
           { name: "Zod", usage: "No request reaches the database without passing schema validation." },
-          { name: "MySQL", usage: "" },
         ],
       },
       {
@@ -162,19 +161,17 @@ export const en: UI = {
           { name: "GitHub Actions", usage: "A daily job that exports and encrypts the database, no one has to remember." },
           { name: "Cloudflare Workers", usage: "Runs the system at the network edge, close to whoever is using it." },
           { name: "Cloudflare Turnstile", usage: "Stops bots when booking and rescheduling, with no puzzle for customers." },
-          { name: "n8n", usage: "" },
+          { name: "Telegram Bot API", usage: "The order bot's front door: the client sends a message and gets a confirmation right away." },
         ],
       },
       {
         name: "Quality & tools",
         items: [
           { name: "Vitest", usage: "Covers database and security rules, and runs in this portfolio's CI on every push." },
-          { name: "Git & GitHub", usage: "" },
-          { name: "ESLint", usage: "" },
-          { name: "Lovable", usage: "" },
+          { name: "Git & GitHub", usage: "Every project is versioned; here, every push goes through CI before it ships." },
+          { name: "ESLint", usage: "Runs in this portfolio's CI alongside type checks and tests." },
           { name: "Claude Code", usage: "AI pair programmer on this portfolio. Architecture, review and testing stay with me, and the co-authorship shows in the commits." },
-          { name: "VS Code", usage: "" },
-          { name: "Scrum", usage: "" },
+          { name: "Scrum", usage: "Certified in Jul 2026 by Universidade de Vassouras." },
         ],
       },
     ],

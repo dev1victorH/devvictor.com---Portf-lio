@@ -156,7 +156,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "TanStack Start", "Tailwind CSS", "GSAP", "Vitest"],
     liveUrl: "https://pauloesonely.com",
-    repoUrl: "https://github.com/dev1victorH/site-barbearia",
+    repoUrl: "", // repositório ainda privado (link dava 404 para visitantes). Recolocar se ficar público.
     device: "browser",
     problem: {
       pt: "Quem procura uma barbearia geralmente está no celular. O site precisava apresentar a barbearia com personalidade, carregar rápido em 4G e levar a pessoa ao agendamento em poucos toques, sem deixar ninguém de fora por causa de animação ou de acessibilidade.",
@@ -215,6 +215,102 @@ export const projects: Project[] = [
       flows: [
         { id: "visit", label: { pt: "Da visita ao contato", en: "From visit to contact" }, nodes: ["visitor", "ssr", "catalog", "whatsapp"] },
         { id: "perf", label: { pt: "Desempenho e acessibilidade", en: "Performance & accessibility" }, nodes: ["visitor", "ssr", "images", "motion"] },
+      ],
+    },
+  },
+  {
+    id: "orderbot",
+    slug: { pt: "bot-pedidos-telegram", en: "telegram-order-bot" },
+    title: { pt: "Bot de impressão de pedidos", en: "Order printing bot" },
+    client: "Telegram · Python",
+    status: { pt: "Em uso · cliente real", en: "In use · real client" },
+    statusKind: "live",
+    period: { pt: "Mai 2026", en: "May 2026" },
+    summary: {
+      pt: "A cliente manda o pedido no Telegram e ele sai impresso na impressora térmica da loja, sem ninguém digitar de novo.",
+      en: "The client sends an order on Telegram and it comes out of the shop's thermal printer, with nobody retyping it.",
+    },
+    role: { pt: "Levantamento com a cliente, código e instalação", en: "Requirements with the client, code and setup" },
+    highlights: [
+      {
+        pt: "Texto livre vira cupom: entende “cliente Ana quer …” e lista os itens um por linha",
+        en: "Free text becomes a receipt: it understands “cliente Ana quer …” and lists one item per line",
+      },
+      {
+        pt: "Observações entre parênteses saem em negrito, com data, hora e nome do cliente",
+        en: "Notes in parentheses print in bold, with date, time and customer name",
+      },
+      {
+        pt: "Token fora do código, modo de teste sem impressora e início automático com o Windows",
+        en: "Token kept out of the code, a printer-free test mode and auto-start with Windows",
+      },
+    ],
+    stack: ["Python", "python-telegram-bot", "Telegram Bot API", "ESC/POS", "Windows"],
+    liveUrl: "",
+    repoUrl: "https://github.com/dev1victorH/bot-service",
+    device: "chat",
+    problem: {
+      pt: "Uma amiga com um pequeno comércio recebia pedidos por mensagem e precisava copiar cada um à mão para imprimir. Isso tomava tempo e abria espaço para erro. A solução tinha de ser simples: usar o celular que ela já tinha e a impressora térmica que já estava na loja.",
+      en: "A friend with a small shop received orders by message and had to copy each one by hand to print it. That took time and invited mistakes. The fix had to be simple: use the phone she already had and the thermal printer already in the shop.",
+    },
+    decisions: [
+      {
+        title: { pt: "Telegram como entrada", en: "Telegram as the input" },
+        why: {
+          pt: "A API oficial de bots é gratuita e estável, e a cliente não precisa instalar nem aprender nada novo.",
+          en: "The official bot API is free and stable, and the client doesn't need to install or learn anything new.",
+        },
+      },
+      {
+        title: { pt: "Segredo em variável de ambiente", en: "Secret in an environment variable" },
+        why: {
+          pt: "O token do bot nunca entra no código nem no GitHub: o programa lê TELEGRAM_BOT_TOKEN e avisa se ele faltar.",
+          en: "The bot token never goes into the code or GitHub: the program reads TELEGRAM_BOT_TOKEN and warns when it's missing.",
+        },
+      },
+      {
+        title: { pt: "Modo de teste", en: "Test mode" },
+        why: {
+          pt: "Com --test, o pedido é salvo em arquivo e não vai para a impressora. Dá para validar tudo sem gastar papel.",
+          en: "With --test, the order is saved to a file and skips the printer, so everything can be checked without wasting paper.",
+        },
+      },
+      {
+        title: { pt: "Liga sozinho", en: "Starts on its own" },
+        why: {
+          pt: "Configurado no Agendador de Tarefas do Windows, o bot sobe junto com o computador da loja.",
+          en: "Set up in Windows Task Scheduler, the bot starts together with the shop's computer.",
+        },
+      },
+    ],
+    challenges: [
+      {
+        pt: "Próximo passo: aceitar pedidos só das contas autorizadas pela cliente, para que um desconhecido que encontre o bot não consiga imprimir nada.",
+        en: "Next step: accept orders only from accounts the client authorizes, so a stranger who finds the bot can't print anything.",
+      },
+    ],
+    metrics: [],
+    testimonial: { quote: { pt: "", en: "" }, author: "", role: { pt: "", en: "" } },
+    gallery: [],
+    diagram: {
+      nodes: [
+        { id: "phone", label: "Telegram", sub: { pt: "celular da cliente", en: "client's phone" }, detail: { pt: "A cliente escreve o pedido como uma mensagem comum.", en: "The client writes the order like any message." }, x: 90, y: 200 },
+        { id: "bot", label: "Bot em Python", sub: { pt: "python-telegram-bot", en: "python-telegram-bot" }, detail: { pt: "Roda no PC da loja e busca novas mensagens na API do Telegram.", en: "Runs on the shop's PC and polls the Telegram API for new messages." }, x: 300, y: 200 },
+        { id: "parse", label: "Leitura do pedido", sub: { pt: "cliente · itens · obs", en: "customer · items · notes" }, detail: { pt: "Separa o nome do cliente, os itens e as observações.", en: "Splits out the customer name, items and notes." }, x: 510, y: 90 },
+        { id: "file", label: "Arquivo do pedido", sub: { pt: "pasta pedidos/", en: "orders/ folder" }, detail: { pt: "Cada pedido vira um arquivo com data e hora, que também serve de histórico.", en: "Each order becomes a timestamped file that doubles as a history." }, x: 510, y: 310 },
+        { id: "printer", label: "Impressora térmica", sub: { pt: "Windows · ESC/POS", en: "Windows · ESC/POS" }, detail: { pt: "Recebe o cupom com fonte maior e observações em negrito.", en: "Gets the receipt with larger type and bold notes." }, x: 720, y: 310 },
+        { id: "reply", label: "Confirmação", sub: { pt: "resposta no chat", en: "reply in chat" }, detail: { pt: "O bot responde se imprimiu ou se houve erro na impressora.", en: "The bot replies whether it printed or hit a printer error." }, x: 720, y: 90 },
+      ],
+      edges: [
+        ["phone", "bot"],
+        ["bot", "parse"],
+        ["parse", "file"],
+        ["file", "printer"],
+        ["bot", "reply"],
+      ],
+      flows: [
+        { id: "order", label: { pt: "Do pedido ao cupom", en: "From order to receipt" }, nodes: ["phone", "bot", "parse", "file", "printer"] },
+        { id: "feedback", label: { pt: "Confirmação para a cliente", en: "Confirmation to the client" }, nodes: ["phone", "bot", "reply"] },
       ],
     },
   },

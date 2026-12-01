@@ -173,7 +173,7 @@ export const projectSchema = z.object({
   stack: z.array(nonEmpty).min(1),
   liveUrl: z.string(),
   repoUrl: z.string(),
-  device: z.enum(["phone", "browser"]),
+  device: z.enum(["phone", "browser", "chat"]),
   problem: localizedOptional,
   decisions: z.array(z.object({ title: localized, why: localized })),
   challenges: z.array(localized),

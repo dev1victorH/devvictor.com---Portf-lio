@@ -18,7 +18,7 @@ describe("rotas e idioma", () => {
   });
 
   it("gera todas as rotas pré-renderizadas", () => {
-    expect(allRoutes()).toEqual(["/", "/en", "/projetos/agendamento-barbearia", "/en/projects/barbershop-booking", "/projetos/site-barbearia", "/en/projects/barbershop-website"]);
+    expect(allRoutes()).toEqual(["/", "/en", "/projetos/agendamento-barbearia", "/en/projects/barbershop-booking", "/projetos/site-barbearia", "/en/projects/barbershop-website", "/projetos/bot-pedidos-telegram", "/en/projects/telegram-order-bot"]);
     expect(casePath("en", "website")).toBe("/en/projects/barbershop-website");
   });
 
