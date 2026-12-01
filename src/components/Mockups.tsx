@@ -30,7 +30,7 @@ export function MiniSite() {
     <div className="mini" aria-hidden="true">
       <div className="mini-nav">
         <span>Paulo e Sonely</span>
-        <span>Serviços · Galeria · Agendar</span>
+        <span>Serviços · Galeria · Contato</span>
       </div>
       <div className="mini-hero">
         <b>
@@ -38,7 +38,7 @@ export function MiniSite() {
           <br />
           <em>Paulo e Sonely</em>
         </b>
-        <span>Agendar pelo WhatsApp</span>
+        <span>Falar no WhatsApp</span>
       </div>
       <div className="mini-cards">
         <i />
