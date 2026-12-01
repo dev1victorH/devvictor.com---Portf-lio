@@ -34,6 +34,8 @@ export function Hero() {
     const ctx = gsap.context(() => {
       if (reduced) return;
       gsap.fromTo(".letterbox", { scaleY: 4.5 }, { scaleY: 1, duration: 0.8, ease: "power3.out" });
+      // a faixa de cima fica atrás do menu e parecia uma barra preta ao voltar ao topo: sai depois da entrada
+      gsap.to(".letterbox.top", { scaleY: 0, duration: 0.9, ease: "power2.inOut", delay: 1.6 });
       gsap.from(".hero-kicker, .hero-tagline, .hero-ctas, .hero-hint", { opacity: 0, y: 14, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.9 });
     }, root);
     return () => ctx.revert();
@@ -53,7 +55,7 @@ export function Hero() {
         .to(".hero-name", { "--sheen": "0%", duration: 0.6 }, 0)
         .to(".hero-copy", { y: -60, opacity: 0, duration: 0.8 }, 0.1) // sem blur: filtro animado em texto grande pesa na rolagem
         .to(".hero-hint", { opacity: 0, duration: 0.2 }, 0)
-        .to(".letterbox", { opacity: 0, duration: 0.25 }, 0); // as faixas de cinema somem ao rolar, sem deixar uma barra preta na emenda
+        .to(".letterbox.bottom", { opacity: 0, duration: 0.25 }, 0); // as faixas de cinema somem ao rolar, sem deixar uma barra preta na emenda
       return () => tl.scrollTrigger?.kill();
     });
     return () => mm.revert();
