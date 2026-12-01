@@ -129,10 +129,10 @@ p { margin: 0; }
   display: inline-flex; align-items: center; gap: 14px; min-width: 0;
   font: 500 13px/1 var(--font-mono); letter-spacing: 0.06em; color: var(--color-fg); text-decoration: none;
 }
-.brand-mark { flex: none; display: block; border-radius: 8px; }
-/* cursor do logo pisca devagar, como num terminal (desligado com "reduzir movimento") */
-html[data-motion="on"] .brand-caret { animation: caret 1.6s steps(1) infinite; }
+.brand-mark { flex: none; display: block; transition: filter 0.3s ease, transform 0.3s ease; }
 @keyframes caret { 50% { opacity: 0; } }
+/* metal pega luz ao passar o mouse */
+a:hover > .brand-mark, a:focus-visible > .brand-mark { filter: drop-shadow(0 0 6px rgb(220 228 245 / 0.55)); transform: translateY(-1px); }
 .badge-available {
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   padding: 7px 12px; border-radius: 999px;
