@@ -193,9 +193,10 @@ export const projects: Project[] = [
       },
     ],
     challenges: [],
-    // Notas reais do PageSpeed Insights (celular), medidas em pauloesonely.com em 1º dez. 2026.
+    // Notas reais do PageSpeed Insights (celular), medidas em pauloesonely.com em 1º dez. 2026
+    // (desempenho 97 depois das fotos responsivas; antes era 86).
     metrics: [
-      { value: "86", label: { pt: "Desempenho no celular (PageSpeed Insights)", en: "Mobile performance (PageSpeed Insights)" } },
+      { value: "97", label: { pt: "Desempenho no celular (PageSpeed Insights)", en: "Mobile performance (PageSpeed Insights)" } },
       { value: "97", label: { pt: "Acessibilidade", en: "Accessibility" } },
       { value: "100", label: { pt: "Boas práticas", en: "Best practices" } },
       { value: "100", label: { pt: "SEO", en: "SEO" } },
