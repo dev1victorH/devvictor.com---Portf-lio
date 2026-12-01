@@ -7,9 +7,20 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script src="/intro.js"></script>
     <!--app-head-->
   </head>
   <body>
+    <div class="intro" aria-hidden="true">
+      <div class="intro-half top"></div>
+      <div class="intro-half bottom"></div>
+      <div class="intro-core">
+        <span class="intro-rec"><i></i>REC</span>
+        <span class="intro-tc">00:00:00:00</span>
+        <span class="intro-line"></span>
+        <span class="intro-label">devvictor.com · take 01</span>
+      </div>
+    </div>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

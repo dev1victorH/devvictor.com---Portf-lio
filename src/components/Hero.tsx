@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { asset, useLocale } from "../lib/i18n";
 import { gsap } from "../lib/gsap";
+import { introActive, runIntro } from "../lib/intro";
 import { useMotion } from "../lib/motion";
 import { Badge } from "./Badge";
 import { DecodeText } from "./DecodeText";
@@ -19,17 +20,24 @@ export function Hero() {
   const { reduced, ready } = useMotion();
   const root = useRef<HTMLElement>(null);
   const [typed, setTyped] = useState(false);
+  // Com a abertura de cena rodando, a sequência do topo espera ela terminar.
+  const [introDone, setIntroDone] = useState(() => !introActive());
+
+  useEffect(() => {
+    if (!introActive()) return;
+    return runIntro(() => setIntroDone(true));
+  }, []);
 
   // Sequência de carregamento
   useIso(() => {
-    if (!ready || !root.current) return;
+    if (!ready || !introDone || !root.current) return;
     const ctx = gsap.context(() => {
       if (reduced) return;
       gsap.fromTo(".letterbox", { scaleY: 4.5 }, { scaleY: 1, duration: 0.8, ease: "power3.out" });
       gsap.from(".hero-kicker, .hero-tagline, .hero-ctas, .hero-hint", { opacity: 0, y: 14, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.9 });
     }, root);
     return () => ctx.revert();
-  }, [ready, reduced]);
+  }, [ready, reduced, introDone]);
 
   // Scroll (desktop): saída suave da cena, sem prender a rolagem
   useIso(() => {
@@ -64,7 +72,7 @@ export function Hero() {
 
         <div className="hero-copy">
           <p className="hero-prompt">
-            <TypeLine text={t.hero.prompt} start={ready} disabled={reduced} onDone={() => setTyped(true)} />
+            <TypeLine text={t.hero.prompt} start={ready && introDone} disabled={reduced} onDone={() => setTyped(true)} />
           </p>
           <p className="hero-kicker">{t.hero.kicker}</p>
           <h1 id="hero-name" className="hero-name">
