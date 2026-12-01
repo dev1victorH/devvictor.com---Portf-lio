@@ -156,7 +156,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "TanStack Start", "Tailwind CSS", "GSAP", "Vitest"],
     liveUrl: "https://pauloesonely.com",
-    repoUrl: "", // repositório ainda privado (link dava 404 para visitantes). Recolocar se ficar público.
+    repoUrl: "https://github.com/dev1victorH/site-barbearia",
     device: "browser",
     problem: {
       pt: "Quem procura uma barbearia geralmente está no celular. O site precisava apresentar a barbearia com personalidade, carregar rápido em 4G e levar a pessoa ao agendamento em poucos toques, sem deixar ninguém de fora por causa de animação ou de acessibilidade.",
@@ -173,8 +173,8 @@ export const projects: Project[] = [
       {
         title: { pt: "Imagens WebP responsivas", en: "Responsive WebP images" },
         why: {
-          pt: "Cada foto existe em três larguras (500, 800 e 1200 px), em WebP, via srcset. O celular baixa só o que vai mostrar.",
-          en: "Each photo ships in three widths (500, 800 and 1200 px) as WebP via srcset. Phones download only what they'll display.",
+          pt: "Cada foto existe em várias larguras, em WebP, via srcset. O celular baixa só o que vai mostrar.",
+          en: "Each photo ships in several widths as WebP via srcset. Phones download only what they'll display.",
         },
       },
       {
@@ -193,7 +193,13 @@ export const projects: Project[] = [
       },
     ],
     challenges: [],
-    metrics: [],
+    // Notas reais do PageSpeed Insights (celular), medidas em pauloesonely.com em 1º dez. 2026.
+    metrics: [
+      { value: "86", label: { pt: "Desempenho no celular (PageSpeed Insights)", en: "Mobile performance (PageSpeed Insights)" } },
+      { value: "97", label: { pt: "Acessibilidade", en: "Accessibility" } },
+      { value: "100", label: { pt: "Boas práticas", en: "Best practices" } },
+      { value: "100", label: { pt: "SEO", en: "SEO" } },
+    ],
     testimonial: { quote: { pt: "", en: "" }, author: "", role: { pt: "", en: "" } },
     gallery: [],
     diagram: {
